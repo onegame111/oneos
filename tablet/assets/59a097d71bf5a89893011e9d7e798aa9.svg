@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="346" viewBox="0 0 640 346">
+  <rect x="1" y="1" width="638" height="344" rx="6" fill="#0C0C0C" stroke="#334155" stroke-width="1.2"/>
+  <path d="M7 1 H633 Q639 1 639 7 V30 H1 V7 Q1 1 7 1 Z" fill="#FFFFFF"/>
+  <line x1="1" y1="30" x2="639" y2="30" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="10" y="8" width="16" height="14" rx="2" fill="#0C0C0C"/>
+  <text x="12" y="18.5" font-family="Consolas, monospace" font-size="8.5" font-weight="700" fill="#E5E7EB">C:\</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="68" viewBox="0 0 72 68">
+  <defs>
+    <linearGradient id="tl_settings" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#475569" stop-opacity="0.86"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.8" y="0.8" width="70.4" height="66.4" rx="4" fill="url(#tl_settings)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.8"/>
+  <rect x="1" y="1" width="70" height="28" rx="3.5" fill="#FFFFFF" fill-opacity="0.09"/>
+  <g transform="translate(22,12) scale(1.75)"><circle cx="8" cy="8" r="2.6" fill="none" stroke="#FFFFFF" stroke-width="1.5"/><path d="M8 2.5 V4.2 M8 11.8 V13.5 M2.5 8 H4.2 M11.8 8 H13.5 M4.2 4.2 L5.4 5.4 M10.6 10.6 L11.8 11.8 M11.8 4.2 L10.6 5.4 M5.4 10.6 L4.2 11.8" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/></g>
+  <text x="7" y="60.5" font-family="Microsoft YaHei UI, Segoe UI, PingFang SC, sans-serif" font-size="9.2" font-weight="600" fill="#FFFFFF">系统设置</text>
+</svg>

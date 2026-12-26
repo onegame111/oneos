@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="410" viewBox="0 0 800 410">
+  <defs>
+    <linearGradient id="tv_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.93" />
+      <stop offset="55%" stop-color="#F8FAFC" stop-opacity="0.91" />
+      <stop offset="100%" stop-color="#EFF6FF" stop-opacity="0.92" />
+    </linearGradient>
+    <linearGradient id="tv_hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0EA5E9" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="800" height="410" fill="url(#tv_bg)" />
+  <rect x="22" y="14" width="756" height="48" rx="14" fill="#FFFFFF" fill-opacity="0.92" stroke="#E2E8F0" stroke-width="1" />
+  <rect x="36" y="26" width="24" height="24" rx="7" fill="url(#tv_hdr)" />
+  <rect x="41" y="31" width="6" height="6" rx="1.5" fill="#FFFFFF" />
+  <rect x="49" y="31" width="6" height="6" rx="1.5" fill="#FFFFFF" fill-opacity="0.82" />
+  <rect x="41" y="39" width="6" height="6" rx="1.5" fill="#FFFFFF" fill-opacity="0.82" />
+  <rect x="49" y="39" width="6" height="6" rx="1.5" fill="#FFFFFF" fill-opacity="0.65" />
+  <text x="72" y="42" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Sans Serif, sans-serif" font-size="14" font-weight="700" fill="#0F172A">多任务后台总览 · Task View</text>
+  <text x="762" y="42" text-anchor="end" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Sans Serif, sans-serif" font-size="10.5" font-weight="500" fill="#64748B">点击窗口卡片切至前台 · 右上角 × 关闭 · 点击空白处退出</text>
+  <line x1="22" y1="398" x2="778" y2="398" stroke="#E2E8F0" stroke-width="1" />
+</svg>

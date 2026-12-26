@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bgMint" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2FBF9"/>
+      <stop offset="48%" stop-color="#E4F5FA"/>
+      <stop offset="100%" stop-color="#ECF7FD"/>
+    </linearGradient>
+    <radialGradient id="haloTop" cx="24%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#A7F3D0" stop-opacity="0.42"/>
+      <stop offset="65%" stop-color="#BAE6FD" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="haloRight" cx="82%" cy="76%" r="50%">
+      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#99F6E4" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="waveA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="waveB" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#2DD4BF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.58"/>
+      <stop offset="50%" stop-color="#E0F7FA" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.10"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bgMint)"/>
+  <rect width="800" height="450" fill="url(#haloTop)"/>
+  <rect width="800" height="450" fill="url(#haloRight)"/>
+  <!-- Subtle architectural minimal circles & frosted geometric planes -->
+  <circle cx="655" cy="112" r="148" fill="#FFFFFF" fill-opacity="0.34"/>
+  <circle cx="655" cy="112" r="102" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.2"/>
+  <circle cx="150" cy="340" r="172" fill="#E0F2FE" fill-opacity="0.38"/>
+  <!-- Soft flowing geometric horizons leaving wide airy whitespace in center -->
+  <path d="M0 326 C150 278 290 368 470 318 C610 278 710 302 800 264 L800 450 L0 450 Z" fill="url(#waveA)"/>
+  <path d="M0 368 C190 330 340 398 545 352 C665 325 742 336 800 314 L800 450 L0 450 Z" fill="url(#waveB)"/>
+  <path d="M0 334 C168 292 315 372 500 322 C632 286 726 306 800 274" fill="none" stroke="url(#ribbon)" stroke-width="2.2"/>
+  <!-- Minimal translucent geometric facet accent -->
+  <polygon points="480,0 800,0 800,145 590,78" fill="#FFFFFF" fill-opacity="0.22"/>
+  <polygon points="0,0 260,0 140,86 0,56" fill="#CCFBF1" fill-opacity="0.26"/>
+</svg>

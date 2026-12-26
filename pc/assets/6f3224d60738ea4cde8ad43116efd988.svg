@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="236" viewBox="0 0 220 236">
+  <rect x="1" y="1" width="218" height="234" rx="8" fill="#FFFFFF" fill-opacity="0.95" stroke="#DCDCDC" stroke-width="1" />
+  <text x="16" y="24" font-family="Microsoft YaHei UI, Segoe UI, Noto Sans CJK SC, Sans Serif, sans-serif" font-size="11.5" font-weight="800" fill="#0369A1">控制中心</text>
+  <rect x="14" y="34" width="90" height="44" rx="10" fill="#F8FAFC" stroke="#DCDCDC" stroke-width="1" />
+  <text x="59" y="60" text-anchor="middle" font-family="Microsoft YaHei UI, Segoe UI, Noto Sans CJK SC, Sans Serif, sans-serif" font-size="11" font-weight="600" fill="#1F2937">声音</text>
+  <rect x="116" y="34" width="90" height="44" rx="10" fill="#F8FAFC" stroke="#F59E0B" stroke-opacity="0.65" stroke-width="1" />
+  <text x="161" y="60" text-anchor="middle" font-family="Microsoft YaHei UI, Segoe UI, Noto Sans CJK SC, Sans Serif, sans-serif" font-size="11" font-weight="600" fill="#1F2937">夜间模式</text>
+  <rect x="14" y="86" width="90" height="44" rx="10" fill="#F8FAFC" stroke="#A7F3D0" stroke-opacity="0.55" stroke-width="1" />
+  <text x="59" y="112" text-anchor="middle" font-family="Microsoft YaHei UI, Segoe UI, Noto Sans CJK SC, Sans Serif, sans-serif" font-size="11" font-weight="600" fill="#1F2937">切换壁纸</text>
+  <rect x="116" y="86" width="90" height="44" rx="10" fill="#F8FAFC" stroke="#DCDCDC" stroke-opacity="0.55" stroke-width="1" />
+  <text x="161" y="112" text-anchor="middle" font-family="Microsoft YaHei UI, Segoe UI, Noto Sans CJK SC, Sans Serif, sans-serif" font-size="11" font-weight="600" fill="#1F2937">桌面动效</text>
+  <rect x="14" y="138" width="90" height="44" rx="10" fill="#F8FAFC" stroke="#DCDCDC" stroke-opacity="0.55" stroke-width="1" />
+  <text x="59" y="164" text-anchor="middle" font-family="Microsoft YaHei UI, Segoe UI, Noto Sans CJK SC, Sans Serif, sans-serif" font-size="11" font-weight="600" fill="#1F2937">输入法</text>
+  <rect x="116" y="138" width="90" height="44" rx="10" fill="#F8FAFC" stroke="#22C55E" stroke-opacity="0.6" stroke-width="1" />
+  <text x="161" y="164" text-anchor="middle" font-family="Microsoft YaHei UI, Segoe UI, Noto Sans CJK SC, Sans Serif, sans-serif" font-size="11" font-weight="600" fill="#047857">&gt;_ 系统终端</text>
+  <rect x="14" y="190" width="192" height="34" rx="10" fill="#FEE2E2" fill-opacity="0.88" stroke="#F87171" stroke-opacity="0.6" stroke-width="1" />
+  <text x="110" y="211" text-anchor="middle" font-family="Microsoft YaHei UI, Segoe UI, Noto Sans CJK SC, Sans Serif, sans-serif" font-size="12" font-weight="700" fill="#1F2937">锁定屏幕</text>
+</svg>

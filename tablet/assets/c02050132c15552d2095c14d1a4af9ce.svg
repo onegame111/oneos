@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="58" height="56" viewBox="0 0 58 56">
+  <defs><linearGradient id="dk_netease_bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#F43F5E" />
+            <stop offset="55%" stop-color="#DC2626" />
+            <stop offset="100%" stop-color="#991B1B" />
+          </linearGradient>
+        <linearGradient id="oneos_gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.30" /><stop offset="52%" stop-color="#FFFFFF" stop-opacity="0.07" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></linearGradient><radialGradient id="oneos_spec" cx="0.32" cy="0.24" r="0.62"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.42" /><stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.06" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient><clipPath id="oneos_clip" clipPathUnits="userSpaceOnUse"><rect x="2" y="2" width="44" height="44" rx="12" fill="#FFFFFF" />
+        </clipPath></defs><g transform="translate(10, 1) scale(0.79)">
+        <rect x="2" y="2" width="44" height="44" rx="12" fill="#0F172A" fill-opacity="0.14" transform="translate(0.8,1.5)" />
+        <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#dk_netease_bg)" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1" />
+        <g clip-path="url(#oneos_clip)"><rect x="2.00" y="2.00" width="44.00" height="24.64" fill="url(#oneos_gloss)" /><ellipse cx="15.20" cy="13.44" rx="20.24" ry="17.60" fill="url(#oneos_spec)" /></g><rect x="2" y="2" width="44" height="44" rx="12" fill="none" stroke="#FFFFFF" stroke-opacity="0.30" stroke-width="1" />
+        <circle cx="24" cy="24" r="15.5" fill="#18181B" fill-opacity="0.32" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.2" />
+        <circle cx="24" cy="24" r="11.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1" />
+        <path d="M26 11.5 L26 27.5 C26 30.8 23.2 33 20 32.5 C17.2 32 15.8 29.8 16.6 27.4 C17.4 25 20.2 24.2 22.8 25.2" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M26 12.2 C30.5 13.5, 32.8 16.5, 31.5 20" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" />
+        <circle cx="24" cy="24" r="2.2" fill="#FECACA" />
+        </g>
+  
+  
+</svg>

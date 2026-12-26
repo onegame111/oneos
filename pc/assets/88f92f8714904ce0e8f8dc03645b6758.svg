@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="290" viewBox="0 0 520 290">
+  <defs>
+    <linearGradient id="mw_hdr_1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0067C0" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.88" />
+    </linearGradient>
+    <linearGradient id="mw_bg_1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.94" />
+      <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0.92" />
+    </linearGradient>
+  </defs>
+  <rect x="6" y="8" width="508" height="278" rx="15" fill="#F1F5F9" fill-opacity="0.45" />
+  <rect x="3" y="3" width="514" height="282" rx="14" fill="url(#mw_bg_1)" stroke="#E2E8F0" stroke-opacity="0.62" stroke-width="1.5" />
+  <path d="M 3 17 Q 3 3 17 3 L 503 3 Q 517 3 517 17 L 517 36 L 3 36 Z" fill="url(#mw_hdr_1)" />
+  <circle cx="468" cy="19" r="6.5" fill="#FBBF24" />
+  <circle cx="492" cy="19" r="6.5" fill="#EF4444" />
+  <rect x="16" y="48" width="488" height="222" rx="10" fill="#FFFFFF" fill-opacity="0.78" stroke="#E2E8F0" stroke-width="1" />
+  <text x="260" y="256" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Sans Serif, sans-serif" font-size="10.5" fill="#64748B">多窗口同屏堆叠 · 拖拽标题栏移动 · 点击窗口立即置顶聚焦</text>
+</svg>

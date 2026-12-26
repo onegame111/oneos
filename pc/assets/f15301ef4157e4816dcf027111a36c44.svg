@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="84" viewBox="0 0 84 84">
+  <defs><linearGradient id="g_pptx" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#C2410C" />
+    </linearGradient>
+  <linearGradient id="oneos_gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.30" /><stop offset="52%" stop-color="#FFFFFF" stop-opacity="0.07" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></linearGradient><radialGradient id="oneos_spec" cx="0.32" cy="0.24" r="0.62"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.42" /><stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.06" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient><clipPath id="oneos_clip" clipPathUnits="userSpaceOnUse"><path d="M23 14 H50 L61 25 V62 Q61 67 56 67 H28 Q23 67 23 62 Z" fill="#FFFFFF" />
+  </clipPath></defs><rect x="4" y="4" width="76" height="76" rx="18" fill="#020617" fill-opacity="0.42" transform="translate(1.3,2.1)" />
+  <rect x="4" y="4" width="76" height="76" rx="18" fill="#1F2937" fill-opacity="0.82" stroke="#E2E8F0" stroke-width="1.8" stroke-opacity="0.85" />
+  <rect x="4" y="4" width="76" height="76" rx="18" fill="none" fill-opacity="0.82" stroke="#FFFFFF" stroke-opacity="0.30" stroke-width="1" />
+  <path d="M23 14 H50 L61 25 V62 Q61 67 56 67 H28 Q23 67 23 62 Z" fill="url(#g_pptx)" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.2" />
+  <g clip-path="url(#oneos_clip)"><rect x="23.00" y="14.00" width="44.00" height="29.68" fill="url(#oneos_gloss)" /><ellipse cx="36.20" cy="27.78" rx="20.24" ry="21.20" fill="url(#oneos_spec)" /></g><path d="M50 14 V25 H61 Z" fill="#FFFFFF" fill-opacity="0.38" />
+  <text x="42" y="45" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Sans Serif" font-size="16" font-weight="700" fill="#FFFFFF">▣</text>
+  <rect x="27" y="51" width="30" height="12" rx="4" fill="#020617" fill-opacity="0.58" />
+  <text x="42" y="60" text-anchor="middle" font-family="Sans Serif" font-size="8.5" font-weight="700" fill="#F8FAFC">PPTX</text>
+</svg>

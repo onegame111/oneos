@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="62" viewBox="0 0 64 62">
+  <defs><linearGradient id="f_zip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D8B4FE" />
+      <stop offset="100%" stop-color="#9333EA" />
+    </linearGradient>
+  <linearGradient id="oneos_gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.30" /><stop offset="52%" stop-color="#FFFFFF" stop-opacity="0.07" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></linearGradient><radialGradient id="oneos_spec" cx="0.32" cy="0.24" r="0.62"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.42" /><stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.06" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient><clipPath id="oneos_clip" clipPathUnits="userSpaceOnUse"><path d="M16 9 H39 L48 18 V49 Q48 53 44 53 H20 Q16 53 16 49 Z" fill="#FFFFFF" />
+  </clipPath></defs>
+  
+  
+  <path d="M16 9 H39 L48 18 V49 Q48 53 44 53 H20 Q16 53 16 49 Z" fill="url(#f_zip)" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1" />
+  <g clip-path="url(#oneos_clip)"><rect x="16.00" y="9.00" width="37.00" height="24.64" fill="url(#oneos_gloss)" /><ellipse cx="27.10" cy="20.44" rx="17.02" ry="17.60" fill="url(#oneos_spec)" /></g><path d="M39 9 V18 H48 Z" fill="#FFFFFF" fill-opacity="0.36" />
+  <text x="32" y="34" text-anchor="middle" font-family="Microsoft YaHei UI, Segoe UI, PingFang SC, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">⌗</text>
+  
+  <text x="32" y="46.8" text-anchor="middle" font-family="Sans Serif" font-size="7.2" font-weight="700" fill="#F8FAFC">ZIP</text>
+</svg>
