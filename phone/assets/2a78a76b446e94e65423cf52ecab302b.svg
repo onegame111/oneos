@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="74" height="44" viewBox="0 0 74 44">
-  <rect x="1" y="1" width="72" height="42" rx="21" fill="#0067C0" stroke="#E2E8F0" stroke-width="1.1"/>
-  <circle cx="21" cy="22" r="14" fill="#FFFFFF" fill-opacity="0.24"/>
-  <g transform="translate(14.0,15.5)" fill="#FFFFFF"><rect x="1" y="8" width="2.2" height="4" rx="0.8"/><rect x="4.6" y="5.5" width="2.2" height="6.5" rx="0.8"/><rect x="8.2" y="3" width="2.2" height="9" rx="0.8"/><rect x="11.8" y="0.5" width="2.2" height="11.5" rx="0.8"/></g>
-  <text x="51" y="20" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9.6" font-weight="800" fill="#FFFFFF">Wi-Fi</text>
-  <text x="51" y="32" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="7.8" font-weight="700" fill="#EFF6FF">已开启</text>
-</svg>

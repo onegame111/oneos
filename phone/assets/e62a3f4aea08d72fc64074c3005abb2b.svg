@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="346" viewBox="0 0 640 346">
-  <path fill-rule="evenodd" d="M10 0.5 H630 A9.5 9.5 0 0 1 639.5 10 V336 A9.5 9.5 0 0 1 630 345.5 H10 A9.5 9.5 0 0 1 0.5 336 V10 A9.5 9.5 0 0 1 10 0.5 Z M18 68 H622 V284 H18 Z" fill="#FFFFFF" fill-opacity="0.97" stroke="#D0D0D0" stroke-width="1"/>
-  <rect x="1" y="1" width="638" height="34" rx="7" fill="#F3F3F3"/>
-  <line x1="1" y1="35.5" x2="639" y2="35.5" stroke="#DCDCDC" stroke-width="1"/>
-  <rect x="18" y="42" width="146" height="19" rx="5" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.8"/>
-  <text x="91" y="55" text-anchor="middle" font-family="Microsoft YaHei UI, Segoe UI, sans-serif" font-size="9.5" font-weight="700" fill="#0067C0">Pen 高清画笔实时生图</text>
-  <text x="176" y="55" font-family="Microsoft YaHei UI, Segoe UI, sans-serif" font-size="9.5" fill="#64748B">支持关键词：日落雪山 · 极光星空 · 海面云朵 · 城市夜景 · 森林小径 · 抽象几何 · 可爱小猫</text>
-  <rect x="18" y="68" width="604" height="216" fill="none" stroke="#D0D0D0" stroke-width="1"/>
-</svg>
