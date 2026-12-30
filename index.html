@@ -1,24 +1,113 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="navy">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090e1d">
-  <title>OneOS 1.21</title>
+  <meta name="theme-color" content="#090e1d" id="meta-theme-color">
+  <title>OneOS — 在线运行</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='4' y1='4' x2='28' y2='28' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%230EA5E9'/%3E%3Cstop offset='40%25' stop-color='%236366F1'/%3E%3Cstop offset='75%25' stop-color='%23EC4899'/%3E%3Cstop offset='100%25' stop-color='%23F97316'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Cpath d='M16 5.6C21.74 5.6 26.4 10.26 26.4 16C26.4 21.74 21.74 26.4 16 26.4C10.26 26.4 5.6 21.74 5.6 16C5.6 12 7.84 8.5 11.15 6.8' stroke='url(%23g)' stroke-width='2.8' stroke-linecap='round'/%3E%3Cpath d='M13.8 12.2L16.6 9.9V22.1' stroke='%23F8FAFC' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='10.3' cy='7.1' r='1.7' fill='%230EA5E9'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('oneos_portal_prefs_v1');
+        if (raw) {
+          var p = JSON.parse(raw);
+          if (p && (p.theme === 'dark' || p.theme === 'light' || p.theme === 'navy')) {
+            document.documentElement.setAttribute('data-theme', p.theme);
+            var colors = { dark: '#0b0e14', light: '#f1f5f9', navy: '#090e1d' };
+            var meta = document.getElementById('meta-theme-color');
+            if (meta) meta.setAttribute('content', colors[p.theme]);
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
-    :root {
+    :root,
+    :root[data-theme="navy"] {
       color-scheme: dark;
       --bg-base: #090e1d;
-      --bg-deep: #040711;
-      --surface: rgba(15, 23, 42, 0.72);
-      --surface-hover: rgba(23, 34, 59, 0.88);
+      --bg-grad: radial-gradient(62% 50% at 50% 0%, rgba(99, 102, 241, 0.14) 0%, rgba(56, 189, 248, 0.05) 45%, rgba(4, 7, 17, 0) 100%),
+                 radial-gradient(100% 100% at 50% 35%, #101933 0%, #090e1d 58%, #040711 100%);
+      --surface: rgba(15, 23, 42, 0.78);
+      --surface-solid: #10182b;
+      --surface-hover: rgba(23, 34, 59, 0.92);
+      --surface-sub: rgba(7, 12, 26, 0.62);
       --border: rgba(148, 163, 184, 0.16);
-      --border-hover: rgba(125, 211, 252, 0.42);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --border-hover: rgba(56, 189, 248, 0.45);
       --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
       --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-text: #7dd3fc;
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.12);
+      --bezel-bg: linear-gradient(180deg, #1b2436 0%, #111827 100%);
+      --bezel-border: rgba(148, 163, 184, 0.26);
+      --bezel-shadow: 0 24px 60px rgba(2, 6, 23, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --tag-bg: rgba(148, 163, 184, 0.1);
+      --tag-text: #cbd5e1;
+      --shadow-card: 0 10px 28px rgba(2, 6, 23, 0.34);
+      --shadow-hover: 0 16px 36px rgba(2, 6, 23, 0.5);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-base: #0b0e14;
+      --bg-grad: radial-gradient(70% 45% at 50% 0%, rgba(148, 163, 184, 0.07) 0%, rgba(11, 14, 20, 0) 100%),
+                 linear-gradient(180deg, #0d1017 0%, #090b10 100%);
+      --surface: rgba(22, 26, 34, 0.88);
+      --surface-solid: #161a22;
+      --surface-hover: rgba(30, 35, 46, 0.96);
+      --surface-sub: rgba(11, 14, 20, 0.72);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --border-hover: rgba(148, 163, 184, 0.42);
+      --text-primary: #f1f5f9;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-text: #93c5fd;
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.12);
+      --bezel-bg: linear-gradient(180deg, #212630 0%, #14171e 100%);
+      --bezel-border: rgba(255, 255, 255, 0.14);
+      --bezel-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      --tag-bg: rgba(255, 255, 255, 0.06);
+      --tag-text: #d1d5db;
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.52);
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg-base: #f1f5f9;
+      --bg-grad: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --surface-hover: #ffffff;
+      --surface-sub: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --border-hover: rgba(2, 132, 199, 0.45);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --accent-text: #0369a1;
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.09);
+      --bezel-bg: linear-gradient(180deg, #27303f 0%, #161c27 100%);
+      --bezel-border: rgba(15, 23, 42, 0.25);
+      --bezel-shadow: 0 20px 50px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      --tag-bg: rgba(15, 23, 42, 0.055);
+      --tag-text: #334155;
+      --shadow-card: 0 4px 18px rgba(15, 23, 42, 0.05);
+      --shadow-hover: 0 12px 28px rgba(15, 23, 42, 0.1);
     }
 
     * {
@@ -35,75 +124,145 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
       color: var(--text-primary);
       background-color: var(--bg-base);
-      background-image:
-        radial-gradient(64% 52% at 50% 0%, rgba(99, 102, 241, 0.16) 0%, rgba(56, 189, 248, 0.06) 45%, rgba(4, 7, 17, 0) 100%),
-        radial-gradient(100% 100% at 50% 40%, #111936 0%, #090e1d 54%, #040711 100%);
+      background-image: var(--bg-grad);
       background-attachment: fixed;
       -webkit-font-smoothing: antialiased;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 40px 20px 32px;
+      min-height: 100vh;
     }
 
-    main {
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Launcher View */
+    .launcher-shell {
       width: 100%;
-      max-width: 960px;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 20px 32px;
+      flex: 1;
       display: flex;
       flex-direction: column;
-      align-items: center;
+      justify-content: center;
     }
 
-    .brand {
+    .header-bar {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      text-align: center;
-      margin-bottom: 40px;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
     }
 
     .brand-mark {
-      width: 68px;
-      height: 68px;
-      border-radius: 18px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      box-shadow:
-        0 14px 36px rgba(2, 6, 23, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.28);
       display: grid;
       place-items: center;
-      margin-bottom: 18px;
+      flex-shrink: 0;
     }
 
     .brand-mark svg {
-      width: 48px;
-      height: 48px;
+      width: 34px;
+      height: 34px;
       display: block;
     }
 
-    h1 {
+    .brand-text h1 {
       margin: 0;
-      font-size: clamp(28px, 4vw, 36px);
-      font-weight: 600;
+      font-size: 24px;
+      font-weight: 650;
       letter-spacing: -0.02em;
       line-height: 1.2;
+    }
+
+    .brand-text p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Version Switcher Tabs */
+    .version-tabs {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .version-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 7px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 550;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .version-tab:hover {
       color: var(--text-primary);
     }
 
-    .subtitle {
-      margin: 10px 0 0;
-      font-size: 14px;
-      color: var(--text-secondary);
-      line-height: 1.5;
+    .version-tab[aria-selected="true"] {
+      background: var(--accent-soft);
+      border-color: var(--border-hover);
+      color: var(--accent-text);
     }
 
-    .grid {
+    .tab-badge {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--tag-bg);
+      color: var(--text-secondary);
+    }
+
+    .version-tab[aria-selected="true"] .tab-badge {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    /* Edition Cards */
+    .edition-grid {
       width: 100%;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
+      gap: 18px;
+    }
+
+    .edition-grid.single-col {
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .card {
@@ -114,51 +273,73 @@
       color: inherit;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px 20px 20px;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.35);
+      border-radius: 16px;
+      padding: 18px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
     }
 
     .card:hover,
     .card:focus-visible {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       background: var(--surface-hover);
       border-color: var(--border-hover);
-      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.55);
+      box-shadow: var(--shadow-hover);
       outline: none;
     }
 
-    .card:active {
-      transform: translateY(-1px);
+    .card.card-classic {
+      flex-direction: row;
+      align-items: center;
+      gap: 24px;
+      padding: 22px;
+    }
+
+    .card.card-classic .preview-stage {
+      width: 280px;
+      height: 164px;
+      margin-bottom: 0;
+      flex-shrink: 0;
+    }
+
+    .card.card-classic .card-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .preview-stage {
-      height: 152px;
-      border-radius: 12px;
-      background: rgba(4, 7, 17, 0.55);
-      border: 1px solid rgba(148, 163, 184, 0.1);
+      height: 144px;
+      border-radius: 11px;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       overflow: hidden;
     }
 
-    /* Proportional device previews */
     .device {
       position: relative;
-      border: 1.5px solid rgba(148, 163, 184, 0.42);
+      border: 1.5px solid rgba(148, 163, 184, 0.48);
       background: linear-gradient(145deg, #132145 0%, #0f172a 58%, #1e1b4b 100%);
-      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.55);
+      box-shadow: 0 8px 18px rgba(2, 6, 23, 0.36);
       overflow: hidden;
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
+    .device.classic-screen {
+      background: linear-gradient(145deg, #102a43 0%, #0f172a 60%, #1b365d 100%);
+    }
+
     .card:hover .device {
-      border-color: rgba(125, 211, 252, 0.72);
+      border-color: rgba(56, 189, 248, 0.78);
       transform: scale(1.03);
     }
 
@@ -167,11 +348,10 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 26% 30%, rgba(14, 165, 233, 0.35), transparent 55%),
-        radial-gradient(circle at 78% 72%, rgba(236, 72, 153, 0.26), transparent 55%);
+        radial-gradient(circle at 26% 30%, rgba(14, 165, 233, 0.32), transparent 55%),
+        radial-gradient(circle at 78% 72%, rgba(99, 102, 241, 0.26), transparent 55%);
     }
 
-    /* 16:9 PC */
     .device-pc-wrap {
       display: flex;
       flex-direction: column;
@@ -190,7 +370,7 @@
       right: 0;
       bottom: 0;
       height: 10px;
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(15, 23, 42, 0.8);
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
@@ -210,10 +390,9 @@
       height: 4px;
       margin-top: 4px;
       border-radius: 99px;
-      background: rgba(148, 163, 184, 0.36);
+      background: rgba(148, 163, 184, 0.42);
     }
 
-    /* 4:3 Tablet */
     .device-tablet {
       width: 118px;
       height: 89px;
@@ -229,14 +408,13 @@
       height: 9px;
       border-radius: 5px;
       background: rgba(15, 23, 42, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    /* 9:19.5 Phone */
     .device-phone {
-      width: 56px;
-      height: 121px;
-      border-radius: 12px;
+      width: 54px;
+      height: 116px;
+      border-radius: 11px;
     }
 
     .device-phone .pill {
@@ -244,10 +422,10 @@
       top: 5px;
       left: 50%;
       transform: translateX(-50%);
-      width: 16px;
+      width: 15px;
       height: 3.5px;
       border-radius: 99px;
-      background: rgba(2, 6, 23, 0.8);
+      background: rgba(2, 6, 23, 0.82);
     }
 
     .device-phone .home {
@@ -261,11 +439,11 @@
       background: rgba(248, 250, 252, 0.6);
     }
 
-    .card-body {
+    .card-head {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .card-title {
@@ -277,95 +455,666 @@
     }
 
     .card-meta {
-      margin: 4px 0 0;
-      font-size: 13px;
+      margin: 3px 0 0;
+      font-size: 12.5px;
       color: var(--text-secondary);
       font-variant-numeric: tabular-nums;
     }
 
+    .card-desc {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
     .card-arrow {
       flex-shrink: 0;
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.2);
+      border: 1px solid var(--border-strong);
       display: grid;
       place-items: center;
       color: var(--text-secondary);
-      transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+      transition: color 0.16s ease, border-color 0.16s ease, transform 0.16s ease, background-color 0.16s ease;
     }
 
     .card:hover .card-arrow {
-      color: var(--text-primary);
-      border-color: rgba(56, 189, 248, 0.5);
-      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-text);
+      border-color: var(--border-hover);
+      background: var(--accent-soft);
       transform: translateX(2px);
     }
 
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .card.card-classic .tag-row {
+      margin-top: 4px;
+    }
+
+    .tag {
+      font-size: 11.5px;
+      line-height: 1.2;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border: 1px solid transparent;
+    }
+
+    .card-actions-foot {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .launch-hint {
+      color: var(--accent-text);
+      font-weight: 500;
+    }
+
+    .direct-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 2px 6px;
+      border-radius: 5px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .direct-link:hover {
+      background: var(--tag-bg);
+      color: var(--text-primary);
+    }
+
+    /* Settings Panel */
+    .settings-panel {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .settings-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .settings-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .settings-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 24px;
+    }
+
+    .setting-item {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .setting-label {
+      font-size: 12.5px;
+      font-weight: 550;
+      color: var(--text-secondary);
+    }
+
+    .seg-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .seg-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-sub);
+      color: var(--text-secondary);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      line-height: 1.25;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .seg-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--border-hover);
+      color: var(--accent-text);
+      font-weight: 550;
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .storage-row {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .storage-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .storage-title {
+      font-size: 13px;
+      font-weight: 550;
+      color: var(--text-primary);
+    }
+
+    .storage-stat {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .storage-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-sub);
+      color: var(--text-primary);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-action:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+    }
+
+    .btn-danger {
+      border-color: rgba(248, 113, 113, 0.34);
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .btn-danger:hover {
+      border-color: var(--danger);
+      background: rgba(248, 113, 113, 0.18);
+    }
+
     footer {
-      margin-top: 36px;
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Immersive Runner View */
+    .runner-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .runner-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .runner-left,
+    .runner-center,
+    .runner-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-sub);
+      color: var(--text-secondary);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      line-height: 1.2;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .tool-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--border-hover);
+      color: var(--accent-text);
+      font-weight: 550;
+    }
+
+    .quick-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+    }
+
+    .quick-pill {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .quick-pill:hover {
+      color: var(--text-primary);
+    }
+
+    .quick-pill[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--border-hover);
+      color: var(--accent-text);
+    }
+
+    .runner-drawer {
+      padding: 12px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .drawer-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .drawer-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Viewport Stage & Device Bezels */
+    .stage-workspace {
+      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      text-align: center;
+      justify-content: center;
+      padding: 20px 18px 28px;
+      overflow: auto;
+    }
+
+    .device-shell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 100%;
+    }
+
+    .device-frame {
+      position: relative;
+      background: var(--bezel-bg);
+      border: 1px solid var(--bezel-border);
+      box-shadow: var(--bezel-shadow);
+      transition: padding 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* Frame styles by device type */
+    .device-shell[data-device="pc"] .device-frame {
+      padding: 12px 12px 16px;
+      border-radius: 16px;
+    }
+
+    .device-shell[data-device="tablet"] .device-frame {
+      padding: 14px 20px;
+      border-radius: 22px;
+    }
+
+    .device-shell[data-device="phone"] .device-frame {
+      padding: 24px 10px 20px;
+      border-radius: 30px;
+    }
+
+    /* Hardware details */
+    .bezel-decor-top,
+    .bezel-decor-bottom,
+    .monitor-stand {
+      display: none;
+    }
+
+    .device-shell[data-frame="on"][data-device="pc"] .monitor-stand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .stand-neck {
+      width: 64px;
+      height: 18px;
+      background: linear-gradient(180deg, rgba(100, 116, 139, 0.42), rgba(71, 85, 105, 0.28));
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+
+    .stand-base {
+      width: 180px;
+      height: 7px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(148, 163, 184, 0.42), rgba(71, 85, 105, 0.3));
+      border: 1px solid var(--border);
+    }
+
+    .device-shell[data-frame="on"][data-device="phone"] .bezel-decor-top {
+      display: block;
+      position: absolute;
+      top: 9px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.28);
+    }
+
+    .device-shell[data-frame="on"][data-device="phone"] .bezel-decor-bottom {
+      display: block;
+      position: absolute;
+      bottom: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 72px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.32);
+    }
+
+    .device-shell[data-frame="on"][data-device="tablet"] .bezel-decor-top {
+      display: block;
+      position: absolute;
+      top: 50%;
+      left: 7px;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.34);
+    }
+
+    /* Frameless mode */
+    .device-shell[data-frame="off"] .device-frame {
+      padding: 0;
+      border-radius: 8px;
+      background: #000;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(2, 6, 23, 0.35);
+    }
+
+    /* Screen container with dynamic sizing */
+    .stage-screen {
+      position: relative;
+      background: #050812;
+      border-radius: 7px;
+      overflow: hidden;
+      width: var(--stage-w, 800px);
+      height: var(--stage-h, 450px);
+      max-width: 100%;
+    }
+
+    .device-shell[data-frame="on"][data-device="phone"] .stage-screen {
+      border-radius: 16px;
+    }
+
+    .device-shell[data-frame="on"][data-device="tablet"] .stage-screen {
+      border-radius: 10px;
+    }
+
+    .stage-screen iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #050812;
+    }
+
+    .stage-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #090e1d;
+      color: #cbd5e1;
+      font-size: 13px;
+      z-index: 2;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .stage-loading.done {
+      opacity: 0;
+    }
+
+    .spinner {
+      width: 22px;
+      height: 22px;
+      border: 2px solid rgba(148, 163, 184, 0.25);
+      border-top-color: #38bdf8;
+      border-radius: 999px;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .stage-caption {
+      margin-top: 12px;
       font-size: 12px;
       color: var(--text-muted);
-      letter-spacing: 0.02em;
-      line-height: 1.6;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .footer-note {
-      color: var(--text-secondary);
-      opacity: 0.85;
+    /* Fullscreen state */
+    .stage-screen:fullscreen,
+    .stage-screen:-webkit-full-screen {
+      width: 100vw !important;
+      height: 100vh !important;
+      border-radius: 0 !important;
     }
 
-    @media (max-width: 780px) {
-      body {
-        justify-content: flex-start;
-        padding-top: 32px;
-      }
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(14px);
+      padding: 9px 15px;
+      border-radius: 10px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 13px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 60;
+    }
 
-      .brand {
-        margin-bottom: 28px;
-      }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
 
-      .grid {
+    @media (max-width: 820px) {
+      .edition-grid {
         grid-template-columns: 1fr;
-        max-width: 420px;
+      }
+
+      .card.card-classic {
+        flex-direction: column;
+        align-items: stretch;
         gap: 14px;
       }
 
-      .preview-stage {
-        height: 136px;
+      .card.card-classic .preview-stage {
+        width: 100%;
+        height: 144px;
+      }
+
+      .settings-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .launcher-shell {
+        padding-top: 24px;
+        justify-content: flex-start;
+      }
+
+      .runner-bar {
+        padding: 8px 12px;
       }
     }
   </style>
 </head>
 <body>
-  <main>
-    <header class="brand">
-      <div class="brand-mark" aria-hidden="true">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26" fill="none">
-          <defs>
-            <linearGradient id="oneos_ring" x1="3" y1="3" x2="23" y2="23" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#0EA5E9"/>
-              <stop offset="40%" stop-color="#6366F1"/>
-              <stop offset="75%" stop-color="#EC4899"/>
-              <stop offset="100%" stop-color="#F97316"/>
-            </linearGradient>
-          </defs>
-          <path d="M13 4.2C17.86 4.2 21.8 8.14 21.8 13C21.8 17.86 17.86 21.8 13 21.8C8.14 21.8 4.2 17.86 4.2 13C4.2 9.6 6.1 6.65 8.9 5.2" stroke="url(#oneos_ring)" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M11.1 9.8L13.5 7.8V18.2" stroke="#F8FAFC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="8.2" cy="5.5" r="1.45" fill="#0EA5E9"/>
-        </svg>
+  <!-- Launcher Home View -->
+  <main id="launcher-view" class="launcher-shell">
+    <header class="header-bar">
+      <div class="brand-row">
+        <div class="brand-mark" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26" fill="none">
+            <defs>
+              <linearGradient id="oneos_ring" x1="3" y1="3" x2="23" y2="23" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0EA5E9"/>
+                <stop offset="40%" stop-color="#6366F1"/>
+                <stop offset="75%" stop-color="#EC4899"/>
+                <stop offset="100%" stop-color="#F97316"/>
+              </linearGradient>
+            </defs>
+            <path d="M13 4.2C17.86 4.2 21.8 8.14 21.8 13C21.8 17.86 17.86 21.8 13 21.8C8.14 21.8 4.2 17.86 4.2 13C4.2 9.6 6.1 6.65 8.9 5.2" stroke="url(#oneos_ring)" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M11.1 9.8L13.5 7.8V18.2" stroke="#F8FAFC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="8.2" cy="5.5" r="1.45" fill="#0EA5E9"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>OneOS</h1>
+          <p>选择系统版本与设备形态，浏览器直接运行</p>
+        </div>
       </div>
-      <h1>OneOS 1.21</h1>
-      <p class="subtitle">选择设备形态，点击即可在线运行</p>
+
+      <div class="version-tabs" role="tablist" aria-label="OneOS 版本切换">
+        <button type="button" class="version-tab" role="tab" id="tab-v11" data-version-tab="1.1" aria-selected="true" aria-controls="panel-v11">
+          OneOS 1.1
+          <span class="tab-badge">三端版本</span>
+        </button>
+        <button type="button" class="version-tab" role="tab" id="tab-v10" data-version-tab="1.0" aria-selected="false" aria-controls="panel-v10">
+          OneOS 1.0
+          <span class="tab-badge">初代经典</span>
+        </button>
+      </div>
     </header>
 
-    <section class="grid" aria-label="OneOS 1.21 版本选择">
-      <a class="card" href="./pc/">
+    <!-- OneOS 1.1 Panel -->
+    <section id="panel-v11" class="edition-grid" role="tabpanel" aria-labelledby="tab-v11">
+      <article class="card" tabindex="0" role="button" data-launch="v11-pc" aria-label="启动 OneOS 1.1 PC 电脑版">
         <div class="preview-stage" aria-hidden="true">
           <div class="device-pc-wrap">
             <div class="device device-pc">
@@ -376,63 +1125,809 @@
             <div class="device-pc-stand"></div>
           </div>
         </div>
-        <div class="card-body">
+        <div class="card-head">
           <div>
-            <h2 class="card-title">OneOS 1.21 电脑版</h2>
+            <h2 class="card-title">OneOS 1.1 PC 电脑版</h2>
             <p class="card-meta">16:9 宽屏 · 800×450</p>
           </div>
           <span class="card-arrow" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
               <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </span>
         </div>
-      </a>
+        <div class="tag-row">
+          <span class="tag">多窗口堆叠</span>
+          <span class="tag">OneAI 3241 语料</span>
+          <span class="tag">HTML5 画板</span>
+          <span class="tag">计算器 / 相机</span>
+          <span class="tag">高级属性</span>
+        </div>
+        <div class="card-actions-foot">
+          <span class="launch-hint" data-launch-hint>页内直接运行</span>
+          <a class="direct-link" href="./pc/" target="_blank" rel="noopener" data-stop-card>独立页 ↗</a>
+        </div>
+      </article>
 
-      <a class="card" href="./tablet/">
+      <article class="card" tabindex="0" role="button" data-launch="v11-tablet" aria-label="启动 OneOS 1.1 平板版">
         <div class="preview-stage" aria-hidden="true">
           <div class="device device-tablet">
             <div class="dock"></div>
           </div>
         </div>
-        <div class="card-body">
+        <div class="card-head">
           <div>
             <h2 class="card-title">OneOS 1.1 平板版</h2>
             <p class="card-meta">4:3 屏 · 720×540</p>
           </div>
           <span class="card-arrow" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
               <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </span>
         </div>
-      </a>
+        <div class="tag-row">
+          <span class="tag">4:3 经典平板比例</span>
+          <span class="tag">底部触控 Dock</span>
+          <span class="tag">大图标交互</span>
+        </div>
+        <div class="card-actions-foot">
+          <span class="launch-hint" data-launch-hint>页内直接运行</span>
+          <a class="direct-link" href="./tablet/" target="_blank" rel="noopener" data-stop-card>独立页 ↗</a>
+        </div>
+      </article>
 
-      <a class="card" href="./phone/">
+      <article class="card" tabindex="0" role="button" data-launch="v11-phone" aria-label="启动 OneOS 1.1 手机版">
         <div class="preview-stage" aria-hidden="true">
           <div class="device device-phone">
             <div class="pill"></div>
             <div class="home"></div>
           </div>
         </div>
-        <div class="card-body">
+        <div class="card-head">
           <div>
             <h2 class="card-title">OneOS 1.1 手机版</h2>
             <p class="card-meta">9:19.5 全面屏 · 360×780</p>
           </div>
           <span class="card-arrow" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
               <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </span>
         </div>
-      </a>
+        <div class="tag-row">
+          <span class="tag">竖屏全面屏布局</span>
+          <span class="tag">底部手势条</span>
+          <span class="tag">移动端适配</span>
+        </div>
+        <div class="card-actions-foot">
+          <span class="launch-hint" data-launch-hint>页内直接运行</span>
+          <a class="direct-link" href="./phone/" target="_blank" rel="noopener" data-stop-card>独立页 ↗</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- OneOS 1.0 Panel -->
+    <section id="panel-v10" class="edition-grid single-col hidden" role="tabpanel" aria-labelledby="tab-v10">
+      <article class="card card-classic" tabindex="0" role="button" data-launch="v10-classic" aria-label="启动 OneOS 1.0 初代经典宽屏版">
+        <div class="preview-stage" aria-hidden="true">
+          <div class="device-pc-wrap">
+            <div class="device device-pc classic-screen">
+              <div class="bar">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="device-pc-stand"></div>
+          </div>
+        </div>
+        <div class="card-content">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">OneOS 1.0 初代经典宽屏版</h2>
+              <p class="card-meta">16:9 宽屏 · 800×450 · 单文件直出</p>
+            </div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+          <p class="card-desc">保留初代 OneOS 1.0 原始桌面与交互结构，60 FPS 高质量矢量与笔刷渲染，一键怀旧体验。</p>
+          <div class="tag-row">
+            <span class="tag">初代经典</span>
+            <span class="tag">800×450 宽屏</span>
+            <span class="tag">内置扩展离线打包</span>
+          </div>
+          <div class="card-actions-foot">
+            <span class="launch-hint" data-launch-hint>页内直接运行</span>
+            <a class="direct-link" href="./v1.0/" target="_blank" rel="noopener" data-stop-card>独立页 ↗</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Custom Runtime & Appearance Settings Panel -->
+    <section class="settings-panel" aria-label="自定义运行参数与界面设置">
+      <div class="settings-head">
+        <h2 class="settings-title">自定义运行与界面选项</h2>
+        <span class="settings-sub">偏好自动保存至浏览器本地</span>
+      </div>
+
+      <div class="settings-grid">
+        <div class="setting-item">
+          <span class="setting-label">启动方式</span>
+          <div class="seg-group" role="group" aria-label="启动方式">
+            <button type="button" class="seg-btn" data-pref="launchMode" data-val="embed" aria-pressed="true">页内沉浸视口</button>
+            <button type="button" class="seg-btn" data-pref="launchMode" data-val="newtab" aria-pressed="false">新窗口全幅打开</button>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <span class="setting-label">页面环境底色</span>
+          <div class="seg-group" role="group" aria-label="页面环境底色">
+            <button type="button" class="seg-btn" data-pref="theme" data-val="dark" aria-pressed="false">
+              <span class="swatch" style="background:#0b0e14"></span>深空暗黑
+            </button>
+            <button type="button" class="seg-btn" data-pref="theme" data-val="light" aria-pressed="false">
+              <span class="swatch" style="background:#f1f5f9"></span>纯净浅灰
+            </button>
+            <button type="button" class="seg-btn" data-pref="theme" data-val="navy" aria-pressed="true">
+              <span class="swatch" style="background:#090e1d"></span>极夜蓝
+            </button>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <span class="setting-label">仿真设备外框</span>
+          <div class="seg-group" role="group" aria-label="仿真设备外框">
+            <button type="button" class="seg-btn" data-pref="showFrame" data-val="true" aria-pressed="true">显示设备边框</button>
+            <button type="button" class="seg-btn" data-pref="showFrame" data-val="false" aria-pressed="false">无边框纯画面</button>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <span class="setting-label">舞台显示比例缩放</span>
+          <div class="seg-group" role="group" aria-label="舞台显示比例缩放">
+            <button type="button" class="seg-btn" data-pref="scaleMode" data-val="fit" aria-pressed="true">自适应铺满</button>
+            <button type="button" class="seg-btn" data-pref="scaleMode" data-val="native" aria-pressed="false">100% 原始像素</button>
+            <button type="button" class="seg-btn" data-pref="scaleMode" data-val="compact" aria-pressed="false">紧凑窗口</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="storage-row">
+        <div class="storage-info">
+          <span class="storage-title">本地系统存档管理</span>
+          <span class="storage-stat" id="storage-stat-text">正在读取浏览器本地存档...</span>
+        </div>
+        <div class="storage-actions">
+          <button type="button" class="btn-action" id="btn-export-save">导出存档 JSON</button>
+          <button type="button" class="btn-action" id="btn-import-save">导入备份</button>
+          <button type="button" class="btn-action btn-danger" id="btn-clear-save">清除本地系统存档</button>
+          <input type="file" id="input-import-save" accept="application/json,.json" class="hidden">
+        </div>
+      </div>
     </section>
 
     <footer>
-      <span>OneOS 1.21 Web Editions</span>
-      <span class="footer-note">单文件极速打包 · 首次加载约 3~4 MB · 浏览器缓存后秒开</span>
+      <span>OneOS 1.0 &amp; 1.1 Web Editions</span>
+      <span>单文件打包 · 本地浏览器运行 · 缓存后秒开</span>
     </footer>
   </main>
+
+  <!-- In-Page Immersive Runner View -->
+  <div id="runner-view" class="runner-shell hidden" aria-label="OneOS 运行视口">
+    <header class="runner-bar">
+      <div class="runner-left">
+        <button type="button" class="tool-btn" id="btn-back-home" title="返回版本选择首页">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          首页
+        </button>
+
+        <div class="quick-switcher" role="group" aria-label="快速切换版本">
+          <button type="button" class="quick-pill" data-switch="v11-pc" aria-pressed="false">1.1 电脑</button>
+          <button type="button" class="quick-pill" data-switch="v11-tablet" aria-pressed="false">1.1 平板</button>
+          <button type="button" class="quick-pill" data-switch="v11-phone" aria-pressed="false">1.1 手机</button>
+          <button type="button" class="quick-pill" data-switch="v10-classic" aria-pressed="false">1.0 经典</button>
+        </div>
+      </div>
+
+      <div class="runner-right">
+        <button type="button" class="tool-btn" id="btn-restart" title="重新启动当前系统">重启</button>
+        <button type="button" class="tool-btn" id="btn-screenshot" title="截取当前画面保存为 PNG">截图</button>
+        <button type="button" class="tool-btn" id="btn-fullscreen" title="全屏运行">全屏</button>
+        <button type="button" class="tool-btn" id="btn-toggle-drawer" aria-expanded="false" title="调整外观与缩放">设置</button>
+        <a class="tool-btn" id="btn-open-newtab" href="./pc/" target="_blank" rel="noopener" title="在新标签页全幅打开">新窗口 ↗</a>
+      </div>
+    </header>
+
+    <div id="runner-drawer" class="runner-drawer hidden" aria-label="视口快捷设置">
+      <div class="drawer-group">
+        <span class="drawer-label">底色</span>
+        <button type="button" class="seg-btn" data-pref="theme" data-val="dark" aria-pressed="false">深空暗黑</button>
+        <button type="button" class="seg-btn" data-pref="theme" data-val="light" aria-pressed="false">纯净浅灰</button>
+        <button type="button" class="seg-btn" data-pref="theme" data-val="navy" aria-pressed="false">极夜蓝</button>
+      </div>
+      <div class="drawer-group">
+        <span class="drawer-label">外框</span>
+        <button type="button" class="seg-btn" data-pref="showFrame" data-val="true" aria-pressed="false">设备边框</button>
+        <button type="button" class="seg-btn" data-pref="showFrame" data-val="false" aria-pressed="false">无边框</button>
+      </div>
+      <div class="drawer-group">
+        <span class="drawer-label">比例</span>
+        <button type="button" class="seg-btn" data-pref="scaleMode" data-val="fit" aria-pressed="false">自适应</button>
+        <button type="button" class="seg-btn" data-pref="scaleMode" data-val="native" aria-pressed="false">100% 原始</button>
+        <button type="button" class="seg-btn" data-pref="scaleMode" data-val="compact" aria-pressed="false">紧凑窗口</button>
+      </div>
+    </div>
+
+    <div class="stage-workspace" id="stage-workspace">
+      <div class="device-shell" id="device-shell" data-device="pc" data-frame="on">
+        <div class="device-frame">
+          <div class="bezel-decor-top" aria-hidden="true"></div>
+          <div class="stage-screen" id="stage-screen">
+            <div class="stage-loading" id="stage-loading">
+              <div class="spinner" aria-hidden="true"></div>
+              <span id="stage-loading-text">正在加载系统...</span>
+            </div>
+            <iframe
+              id="os-frame"
+              title="OneOS 运行画面"
+              allow="fullscreen; camera; microphone; clipboard-read; clipboard-write"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="bezel-decor-bottom" aria-hidden="true"></div>
+        </div>
+        <div class="monitor-stand" aria-hidden="true">
+          <div class="stand-neck"></div>
+          <div class="stand-base"></div>
+        </div>
+      </div>
+      <div class="stage-caption" id="stage-caption">OneOS 1.1 PC 电脑版 · 800×450</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var PREFS_KEY = 'oneos_portal_prefs_v1';
+      var THEME_COLORS = {
+        dark: '#0b0e14',
+        light: '#f1f5f9',
+        navy: '#090e1d'
+      };
+
+      var EDITIONS = {
+        'v11-pc': {
+          id: 'v11-pc',
+          version: '1.1',
+          name: 'OneOS 1.1 PC 电脑版',
+          shortName: '1.1 电脑',
+          url: './pc/',
+          device: 'pc',
+          width: 800,
+          height: 450,
+          compactScale: 0.78
+        },
+        'v11-tablet': {
+          id: 'v11-tablet',
+          version: '1.1',
+          name: 'OneOS 1.1 平板版',
+          shortName: '1.1 平板',
+          url: './tablet/',
+          device: 'tablet',
+          width: 720,
+          height: 540,
+          compactScale: 0.76
+        },
+        'v11-phone': {
+          id: 'v11-phone',
+          version: '1.1',
+          name: 'OneOS 1.1 手机版',
+          shortName: '1.1 手机',
+          url: './phone/',
+          device: 'phone',
+          width: 360,
+          height: 780,
+          compactScale: 0.78
+        },
+        'v10-classic': {
+          id: 'v10-classic',
+          version: '1.0',
+          name: 'OneOS 1.0 初代经典版',
+          shortName: '1.0 经典',
+          url: './v1.0/',
+          device: 'pc',
+          width: 800,
+          height: 450,
+          compactScale: 0.78
+        }
+      };
+
+      var DEFAULT_PREFS = {
+        launchMode: 'embed',
+        theme: 'navy',
+        showFrame: true,
+        scaleMode: 'fit',
+        activeTab: '1.1'
+      };
+
+      var prefs = loadPrefs();
+      var currentEditionId = null;
+      var toastTimer = null;
+
+      var launcherView = document.getElementById('launcher-view');
+      var runnerView = document.getElementById('runner-view');
+      var runnerDrawer = document.getElementById('runner-drawer');
+      var deviceShell = document.getElementById('device-shell');
+      var stageWorkspace = document.getElementById('stage-workspace');
+      var stageScreen = document.getElementById('stage-screen');
+      var stageLoading = document.getElementById('stage-loading');
+      var stageLoadingText = document.getElementById('stage-loading-text');
+      var stageCaption = document.getElementById('stage-caption');
+      var osFrame = document.getElementById('os-frame');
+      var btnOpenNewTab = document.getElementById('btn-open-newtab');
+      var btnToggleDrawer = document.getElementById('btn-toggle-drawer');
+      var storageStatText = document.getElementById('storage-stat-text');
+      var inputImportSave = document.getElementById('input-import-save');
+      var toastEl = document.getElementById('toast');
+
+      function loadPrefs() {
+        var result = Object.assign({}, DEFAULT_PREFS);
+        try {
+          var raw = localStorage.getItem(PREFS_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              if (parsed.launchMode === 'embed' || parsed.launchMode === 'newtab') {
+                result.launchMode = parsed.launchMode;
+              }
+              if (parsed.theme === 'dark' || parsed.theme === 'light' || parsed.theme === 'navy') {
+                result.theme = parsed.theme;
+              }
+              if (typeof parsed.showFrame === 'boolean') {
+                result.showFrame = parsed.showFrame;
+              }
+              if (parsed.scaleMode === 'fit' || parsed.scaleMode === 'native' || parsed.scaleMode === 'compact') {
+                result.scaleMode = parsed.scaleMode;
+              }
+              if (parsed.activeTab === '1.1' || parsed.activeTab === '1.0') {
+                result.activeTab = parsed.activeTab;
+              }
+            }
+          }
+        } catch (e) {}
+        return result;
+      }
+
+      function savePrefs() {
+        try {
+          localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2600);
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', prefs.theme);
+        var meta = document.getElementById('meta-theme-color');
+        if (meta && THEME_COLORS[prefs.theme]) {
+          meta.setAttribute('content', THEME_COLORS[prefs.theme]);
+        }
+      }
+
+      function applyVersionTab(version) {
+        prefs.activeTab = version;
+        savePrefs();
+
+        var tab11 = document.getElementById('tab-v11');
+        var tab10 = document.getElementById('tab-v10');
+        var panel11 = document.getElementById('panel-v11');
+        var panel10 = document.getElementById('panel-v10');
+
+        var is11 = version === '1.1';
+        tab11.setAttribute('aria-selected', String(is11));
+        tab10.setAttribute('aria-selected', String(!is11));
+        panel11.classList.toggle('hidden', !is11);
+        panel10.classList.toggle('hidden', is11);
+      }
+
+      function syncPreferenceUI() {
+        applyTheme();
+
+        var prefButtons = document.querySelectorAll('[data-pref]');
+        for (var i = 0; i < prefButtons.length; i++) {
+          var btn = prefButtons[i];
+          var key = btn.getAttribute('data-pref');
+          var val = btn.getAttribute('data-val');
+          var active = String(prefs[key]) === val;
+          btn.setAttribute('aria-pressed', String(active));
+        }
+
+        var hintText = prefs.launchMode === 'embed' ? '页内直接运行' : '新窗口全幅打开';
+        var hints = document.querySelectorAll('[data-launch-hint]');
+        for (var j = 0; j < hints.length; j++) {
+          hints[j].textContent = hintText;
+        }
+
+        deviceShell.setAttribute('data-frame', prefs.showFrame ? 'on' : 'off');
+        updateStageSize();
+      }
+
+      function updateStageSize() {
+        if (!currentEditionId) return;
+        var ed = EDITIONS[currentEditionId];
+        if (!ed) return;
+
+        var targetW = ed.width;
+        var targetH = ed.height;
+
+        if (prefs.scaleMode === 'compact') {
+          targetW = Math.round(ed.width * ed.compactScale);
+          targetH = Math.round(ed.height * ed.compactScale);
+        } else if (prefs.scaleMode === 'fit') {
+          var barEl = document.querySelector('.runner-bar');
+          var barH = barEl ? barEl.offsetHeight : 52;
+          var drawerH = runnerDrawer.classList.contains('hidden') ? 0 : runnerDrawer.offsetHeight;
+          var framePadX = prefs.showFrame ? (ed.device === 'tablet' ? 44 : 28) : 4;
+          var framePadY = prefs.showFrame ? (ed.device === 'pc' ? 60 : 52) : 4;
+          var availW = Math.max(260, window.innerWidth - 40 - framePadX);
+          var availH = Math.max(220, window.innerHeight - barH - drawerH - 72 - framePadY);
+          var ratio = ed.width / ed.height;
+
+          var fitW = availW;
+          var fitH = fitW / ratio;
+          if (fitH > availH) {
+            fitH = availH;
+            fitW = fitH * ratio;
+          }
+          targetW = Math.round(fitW);
+          targetH = Math.round(fitH);
+        }
+
+        stageScreen.style.setProperty('--stage-w', targetW + 'px');
+        stageScreen.style.setProperty('--stage-h', targetH + 'px');
+
+        var modeLabels = {
+          fit: '自适应铺满',
+          native: '100% 原始像素',
+          compact: '紧凑窗口'
+        };
+        stageCaption.textContent = ed.name + ' · ' + ed.width + '×' + ed.height + ' · ' + modeLabels[prefs.scaleMode];
+      }
+
+      function launchEdition(editionId, forceEmbed) {
+        var ed = EDITIONS[editionId];
+        if (!ed) return;
+
+        if (!forceEmbed && prefs.launchMode === 'newtab') {
+          window.open(ed.url, '_blank', 'noopener');
+          return;
+        }
+
+        currentEditionId = editionId;
+        launcherView.classList.add('hidden');
+        runnerView.classList.remove('hidden');
+
+        deviceShell.setAttribute('data-device', ed.device);
+        deviceShell.setAttribute('data-frame', prefs.showFrame ? 'on' : 'off');
+        btnOpenNewTab.setAttribute('href', ed.url);
+
+        var pills = document.querySelectorAll('[data-switch]');
+        for (var i = 0; i < pills.length; i++) {
+          var isCurrent = pills[i].getAttribute('data-switch') === editionId;
+          pills[i].setAttribute('aria-pressed', String(isCurrent));
+        }
+
+        stageLoadingText.textContent = '正在加载 ' + ed.name + '...';
+        stageLoading.classList.remove('done');
+        osFrame.title = ed.name;
+        osFrame.src = ed.url;
+
+        updateStageSize();
+        window.scrollTo(0, 0);
+      }
+
+      function exitRunner() {
+        currentEditionId = null;
+        osFrame.src = 'about:blank';
+        runnerView.classList.add('hidden');
+        launcherView.classList.remove('hidden');
+        refreshStorageStats();
+      }
+
+      function restartRunner() {
+        if (!currentEditionId) return;
+        var ed = EDITIONS[currentEditionId];
+        if (!ed) return;
+        stageLoadingText.textContent = '正在重启 ' + ed.name + '...';
+        stageLoading.classList.remove('done');
+        osFrame.src = 'about:blank';
+        setTimeout(function () {
+          if (currentEditionId === ed.id) {
+            osFrame.src = ed.url;
+          }
+        }, 60);
+      }
+
+      function downloadDataUrl(dataUrl, filename) {
+        var a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+
+      function formatTimestamp() {
+        var d = new Date();
+        function pad(n) { return n < 10 ? '0' + n : String(n); }
+        return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds());
+      }
+
+      function captureScreenshot() {
+        if (!currentEditionId) return;
+        var ed = EDITIONS[currentEditionId];
+        var filename = 'OneOS-' + ed.id + '-' + formatTimestamp() + '.png';
+
+        try {
+          var win = osFrame.contentWindow;
+          var doc = osFrame.contentDocument;
+
+          if (win && win.vm && win.vm.renderer && typeof win.vm.renderer.requestSnapshot === 'function') {
+            win.vm.renderer.requestSnapshot(function (dataUrl) {
+              if (dataUrl && dataUrl.indexOf('data:image/') === 0) {
+                downloadDataUrl(dataUrl, filename);
+                showToast('截图已保存：' + filename);
+              } else {
+                showToast('当前画面尚未渲染完成，请稍后再试');
+              }
+            });
+            return;
+          }
+
+          if (doc) {
+            var canvas = doc.querySelector('canvas');
+            if (canvas && typeof canvas.toDataURL === 'function') {
+              var url = canvas.toDataURL('image/png');
+              downloadDataUrl(url, filename);
+              showToast('截图已保存：' + filename);
+              return;
+            }
+          }
+          showToast('系统尚未加载完成，请稍后重试截图');
+        } catch (err) {
+          showToast('无法读取画面，请在新窗口运行后截图');
+        }
+      }
+
+      function toggleFullscreen() {
+        var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+        if (fsEl) {
+          if (document.exitFullscreen) {
+            document.exitFullscreen();
+          } else if (document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+          }
+          return;
+        }
+        if (stageScreen.requestFullscreen) {
+          stageScreen.requestFullscreen().catch(function () {
+            showToast('浏览器拦截了全屏请求');
+          });
+        } else if (stageScreen.webkitRequestFullscreen) {
+          stageScreen.webkitRequestFullscreen();
+        } else {
+          showToast('当前浏览器不支持全屏接口');
+        }
+      }
+
+      /* OneOS localStorage save utilities */
+      function collectSystemSaves() {
+        var data = {};
+        var count = 0;
+        var bytes = 0;
+        try {
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (!k || k === PREFS_KEY) continue;
+            var v = localStorage.getItem(k);
+            data[k] = v;
+            count += 1;
+            bytes += (k.length + (v ? v.length : 0)) * 2;
+          }
+        } catch (e) {}
+        return { data: data, count: count, bytes: bytes };
+      }
+
+      function refreshStorageStats() {
+        var info = collectSystemSaves();
+        if (info.count === 0) {
+          storageStatText.textContent = '当前暂无 OneOS 本地系统存档';
+        } else {
+          var kb = (info.bytes / 1024).toFixed(1);
+          storageStatText.textContent = '已检测到 ' + info.count + ' 条本地存档记录（约 ' + kb + ' KB）';
+        }
+      }
+
+      function exportSystemSaves() {
+        var info = collectSystemSaves();
+        var payload = {
+          schema: 'oneos-localstorage-backup-v1',
+          exportedAt: new Date().toISOString(),
+          origin: window.location.origin,
+          count: info.count,
+          entries: info.data
+        };
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var filename = 'oneos-save-backup-' + formatTimestamp() + '.json';
+        downloadDataUrl(url, filename);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showToast(info.count > 0 ? ('已导出 ' + info.count + ' 条存档记录') : '已导出空存档备份文件');
+      }
+
+      function importSystemSaves(file) {
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var parsed = JSON.parse(String(reader.result || '{}'));
+            var entries = parsed && parsed.entries && typeof parsed.entries === 'object' ? parsed.entries : parsed;
+            if (!entries || typeof entries !== 'object' || Array.isArray(entries)) {
+              showToast('备份文件格式无效');
+              return;
+            }
+            var keys = Object.keys(entries).filter(function (k) { return k !== PREFS_KEY; });
+            if (keys.length === 0) {
+              showToast('备份文件中没有可恢复的存档记录');
+              return;
+            }
+            if (!window.confirm('将导入 ' + keys.length + ' 条本地存档并覆盖同名记录，确认继续？')) {
+              return;
+            }
+            for (var i = 0; i < keys.length; i++) {
+              var k = keys[i];
+              localStorage.setItem(k, String(entries[k]));
+            }
+            refreshStorageStats();
+            showToast('已恢复 ' + keys.length + ' 条本地存档');
+          } catch (e) {
+            showToast('解析备份 JSON 失败');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      function clearSystemSaves() {
+        var info = collectSystemSaves();
+        if (info.count === 0) {
+          showToast('当前没有可清除的系统存档');
+          return;
+        }
+        var ok = window.confirm(
+          '确认清除全部 ' + info.count + ' 条 OneOS 本地系统存档并重置系统？\n（页面外观与运行选项将保留，建议清除前先导出备份。）'
+        );
+        if (!ok) return;
+
+        var keys = Object.keys(info.data);
+        for (var i = 0; i < keys.length; i++) {
+          try {
+            localStorage.removeItem(keys[i]);
+          } catch (e) {}
+        }
+        refreshStorageStats();
+        showToast('已清除 ' + keys.length + ' 条本地系统存档');
+      }
+
+      /* Event Bindings */
+      var tabBtns = document.querySelectorAll('[data-version-tab]');
+      for (var t = 0; t < tabBtns.length; t++) {
+        tabBtns[t].addEventListener('click', function () {
+          applyVersionTab(this.getAttribute('data-version-tab'));
+        });
+      }
+
+      var stopLinks = document.querySelectorAll('[data-stop-card]');
+      for (var s = 0; s < stopLinks.length; s++) {
+        stopLinks[s].addEventListener('click', function (ev) {
+          ev.stopPropagation();
+        });
+      }
+
+      var cards = document.querySelectorAll('[data-launch]');
+      for (var c = 0; c < cards.length; c++) {
+        cards[c].addEventListener('click', function () {
+          launchEdition(this.getAttribute('data-launch'), false);
+        });
+        cards[c].addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            launchEdition(this.getAttribute('data-launch'), false);
+          }
+        });
+      }
+
+      var prefBtns = document.querySelectorAll('[data-pref]');
+      for (var p = 0; p < prefBtns.length; p++) {
+        prefBtns[p].addEventListener('click', function () {
+          var key = this.getAttribute('data-pref');
+          var rawVal = this.getAttribute('data-val');
+          prefs[key] = (key === 'showFrame') ? (rawVal === 'true') : rawVal;
+          savePrefs();
+          syncPreferenceUI();
+        });
+      }
+
+      var switchPills = document.querySelectorAll('[data-switch]');
+      for (var q = 0; q < switchPills.length; q++) {
+        switchPills[q].addEventListener('click', function () {
+          var targetId = this.getAttribute('data-switch');
+          if (targetId !== currentEditionId) {
+            launchEdition(targetId, true);
+          }
+        });
+      }
+
+      document.getElementById('btn-back-home').addEventListener('click', exitRunner);
+      document.getElementById('btn-restart').addEventListener('click', restartRunner);
+      document.getElementById('btn-screenshot').addEventListener('click', captureScreenshot);
+      document.getElementById('btn-fullscreen').addEventListener('click', toggleFullscreen);
+
+      btnToggleDrawer.addEventListener('click', function () {
+        var willOpen = runnerDrawer.classList.contains('hidden');
+        runnerDrawer.classList.toggle('hidden', !willOpen);
+        btnToggleDrawer.classList.toggle('active', willOpen);
+        btnToggleDrawer.setAttribute('aria-expanded', String(willOpen));
+        updateStageSize();
+      });
+
+      osFrame.addEventListener('load', function () {
+        if (currentEditionId) {
+          stageLoading.classList.add('done');
+        }
+      });
+
+      document.getElementById('btn-export-save').addEventListener('click', exportSystemSaves);
+      document.getElementById('btn-clear-save').addEventListener('click', clearSystemSaves);
+      document.getElementById('btn-import-save').addEventListener('click', function () {
+        inputImportSave.value = '';
+        inputImportSave.click();
+      });
+      inputImportSave.addEventListener('change', function () {
+        if (this.files && this.files[0]) {
+          importSystemSaves(this.files[0]);
+        }
+      });
+
+      window.addEventListener('resize', function () {
+        if (currentEditionId && prefs.scaleMode === 'fit') {
+          updateStageSize();
+        }
+      });
+
+      window.addEventListener('storage', function () {
+        refreshStorageStats();
+      });
+
+      /* Initial Hydration */
+      applyVersionTab(prefs.activeTab);
+      syncPreferenceUI();
+      refreshStorageStats();
+    })();
+  </script>
 </body>
 </html>
