@@ -1101,7 +1101,11 @@
       </div>
 
       <div class="version-tabs" role="tablist" aria-label="OneOS 版本切换">
-        <button type="button" class="version-tab" role="tab" id="tab-v11" data-version-tab="1.1" aria-selected="true" aria-controls="panel-v11">
+        <button type="button" class="version-tab" role="tab" id="tab-v121" data-version-tab="1.21" aria-selected="true" aria-controls="panel-v121">
+          OneOS 1.21
+          <span class="tab-badge">最新 · 低配优化</span>
+        </button>
+        <button type="button" class="version-tab" role="tab" id="tab-v11" data-version-tab="1.1" aria-selected="false" aria-controls="panel-v11">
           OneOS 1.1
           <span class="tab-badge">三端版本</span>
         </button>
@@ -1112,8 +1116,46 @@
       </div>
     </header>
 
+    <!-- OneOS 1.21 Panel -->
+    <section id="panel-v121" class="edition-grid single-col" role="tabpanel" aria-labelledby="tab-v121">
+      <article class="card" tabindex="0" role="button" data-launch="v121-pc" aria-label="启动 OneOS 1.21 PC 低配优化版">
+        <div class="preview-stage" aria-hidden="true">
+          <div class="device-pc-wrap">
+            <div class="device device-pc">
+              <div class="bar">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="device-pc-stand"></div>
+          </div>
+        </div>
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">OneOS 1.21 PC 低配优化版</h2>
+            <p class="card-meta">16:9 宽屏 · 800×450 · 最新正式版</p>
+          </div>
+          <span class="card-arrow" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+              <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+        <div class="tag-row">
+          <span class="tag">18 个完整应用</span>
+          <span class="tag">低配优化</span>
+          <span class="tag">30 个扩展</span>
+          <span class="tag">18 万行积木</span>
+          <span class="tag">经典游戏厅 HTML 版</span>
+        </div>
+        <div class="card-actions-foot">
+          <span class="launch-hint" data-launch-hint>页内直接运行</span>
+          <a class="direct-link" href="./pc121/" target="_blank" rel="noopener" data-stop-card>独立页 ↗</a>
+        </div>
+      </article>
+    </section>
+
     <!-- OneOS 1.1 Panel -->
-    <section id="panel-v11" class="edition-grid" role="tabpanel" aria-labelledby="tab-v11">
+    <section id="panel-v11" class="edition-grid hidden" role="tabpanel" aria-labelledby="tab-v11">
       <article class="card" tabindex="0" role="button" data-launch="v11-pc" aria-label="启动 OneOS 1.1 PC 电脑版">
         <div class="preview-stage" aria-hidden="true">
           <div class="device-pc-wrap">
@@ -1327,6 +1369,7 @@
         </button>
 
         <div class="quick-switcher" role="group" aria-label="快速切换版本">
+          <button type="button" class="quick-pill" data-switch="v121-pc" aria-pressed="false">1.21 最新</button>
           <button type="button" class="quick-pill" data-switch="v11-pc" aria-pressed="false">1.1 电脑</button>
           <button type="button" class="quick-pill" data-switch="v11-tablet" aria-pressed="false">1.1 平板</button>
           <button type="button" class="quick-pill" data-switch="v11-phone" aria-pressed="false">1.1 手机</button>
@@ -1404,6 +1447,17 @@
       };
 
       var EDITIONS = {
+        'v121-pc': {
+          id: 'v121-pc',
+          version: '1.21',
+          name: 'OneOS 1.21 PC 低配优化版',
+          shortName: '1.21 电脑',
+          url: './pc121/',
+          device: 'pc',
+          width: 800,
+          height: 450,
+          compactScale: 0.78
+        },
         'v11-pc': {
           id: 'v11-pc',
           version: '1.1',
@@ -1455,7 +1509,7 @@
         theme: 'navy',
         showFrame: true,
         scaleMode: 'fit',
-        activeTab: '1.1'
+        activeTab: '1.21'
       };
 
       var prefs = loadPrefs();
@@ -1533,16 +1587,21 @@
         prefs.activeTab = version;
         savePrefs();
 
+        var tab121 = document.getElementById('tab-v121');
         var tab11 = document.getElementById('tab-v11');
         var tab10 = document.getElementById('tab-v10');
+        var panel121 = document.getElementById('panel-v121');
         var panel11 = document.getElementById('panel-v11');
         var panel10 = document.getElementById('panel-v10');
 
+        var is121 = version === '1.21';
         var is11 = version === '1.1';
+        tab121.setAttribute('aria-selected', String(is121));
         tab11.setAttribute('aria-selected', String(is11));
-        tab10.setAttribute('aria-selected', String(!is11));
+        tab10.setAttribute('aria-selected', String(!is121 && !is11));
+        panel121.classList.toggle('hidden', !is121);
         panel11.classList.toggle('hidden', !is11);
-        panel10.classList.toggle('hidden', is11);
+        panel10.classList.toggle('hidden', is121 || is11);
       }
 
       function syncPreferenceUI() {
